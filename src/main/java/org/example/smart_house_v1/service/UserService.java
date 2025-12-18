@@ -1,6 +1,7 @@
 package org.example.smart_house_v1.service;
 
-
+import java.util.Optional;
+import org.example.smart_house_v1.entities.User;
 import org.example.smart_house_v1.repository.UserRepository;
 import org.springframework.stereotype.Service;
 
@@ -10,6 +11,11 @@ public class UserService {
 
   public UserService(UserRepository userRepository) {
     this.userRepository = userRepository;
+  }
+
+  public User findById(Long id) {
+    return userRepository.findById(id)
+            .orElseThrow(() -> new RuntimeException("User not found with id: " + id));
   }
 
 //  public User createUser(User user) {

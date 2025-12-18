@@ -48,4 +48,8 @@ public class User {
     houses.remove(house);
     return houses;
   }
+
+  public void nightMode() {
+    houses.forEach(House::nightMode);
+  }
 }

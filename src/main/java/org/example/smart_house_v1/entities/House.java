@@ -36,4 +36,9 @@ public class House {
     return rooms;
   }
 
+  public void nightMode() {
+    rooms.forEach(Room::turnOffAllDevices);
+  }
+
+
 }
