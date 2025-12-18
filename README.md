@@ -1,4 +1,4 @@
 # ZPO
 Temat: System Smart Home
-Technologie:
+Technologie:  
 - Planowany język programowania JAVA 
