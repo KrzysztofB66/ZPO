@@ -22,6 +22,9 @@ public class User {
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   private Long id;
 
+  @Column(nullable = false, unique = true)
+  private String email;
+
   @Column
   private String name;
 
@@ -31,7 +34,8 @@ public class User {
   @OneToMany
   private Set<House> houses = new HashSet<>();
 
-  public User(String name, String surname) {
+  public User(String email, String name, String surname) {
+    this.email = email;
     this.name = name;
     this.surname = surname;
   }

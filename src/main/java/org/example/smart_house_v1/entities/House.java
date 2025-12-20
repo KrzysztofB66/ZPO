@@ -1,12 +1,8 @@
 package org.example.smart_house_v1.entities;
 
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.OneToMany;
+import jakarta.persistence.*;
+
 import java.util.HashSet;
 import java.util.Set;
 
@@ -19,6 +15,10 @@ public class House {
 
   @Column
   private String name;
+
+  @ManyToOne
+  @JoinColumn(name = "user_id")
+  private User user;
 
   @OneToMany
   private Set<Room> rooms = new HashSet<>();
@@ -34,6 +34,22 @@ public class House {
     }
     rooms.remove(room);
     return rooms;
+  }
+
+  public House() {
+  }
+
+  public House(String name, User user) {
+    this.name = name;
+    this.user = user;
+  }
+
+  public User getUser() {
+    return user;
+  }
+
+  public void setUser(User user) {
+    this.user = user;
   }
 
   public void nightMode() {
