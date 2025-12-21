@@ -1,11 +1,26 @@
 package org.example.smart_house_v1.entities;
 
+import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
+import lombok.Data;
 
 @Entity
-public class TV extends Device{
+@Data
+@DiscriminatorValue("TV")
+public class TV extends Device {
+
+  private int volume = 10;
 
   @Override
-  public void applyCommand(String command) {
+  protected void applyCommand(String command) {
+    switch (command.toLowerCase()) {
+      case "on" -> turnOn();
+      case "off" -> turnOff();
+      case "volume_up" -> volume++;
+      case "volume_down" -> volume--;
+      default -> throw new IllegalArgumentException("Unknown TV command");
+    }
   }
 }
+
+
