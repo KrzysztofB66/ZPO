@@ -2,11 +2,13 @@ package org.example.smart_house_v1.entities;
 
 
 import jakarta.persistence.*;
+import lombok.Data;
 
 import java.util.HashSet;
 import java.util.Set;
 
 @Entity
+@Data
 public class House {
 
   @Id

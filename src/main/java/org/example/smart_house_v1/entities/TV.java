@@ -2,8 +2,10 @@ package org.example.smart_house_v1.entities;
 
 import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
+import lombok.Data;
 
 @Entity
+@Data
 @DiscriminatorValue("TV")
 public class TV extends Device {
 
