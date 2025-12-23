@@ -39,4 +39,10 @@ public class Room {
     return devices;
   }
 
+  public void turnOffAllDevices() {
+    if (devices != null) {
+      devices.forEach(d -> d.executeCommand("off"));
+    }
+  }
+
 }

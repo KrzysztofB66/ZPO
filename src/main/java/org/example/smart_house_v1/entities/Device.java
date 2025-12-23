@@ -1,16 +1,13 @@
 package org.example.smart_house_v1.entities;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @Entity
+@DiscriminatorValue("DEVICE")
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+@DiscriminatorColumn(name = "device_type")
 @Data
 @NoArgsConstructor
 public abstract class Device {
@@ -19,11 +16,29 @@ public abstract class Device {
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   private Long id;
 
-  @Column
+  @Column(nullable = false)
   private String deviceName;
 
   @Enumerated(EnumType.STRING)
   private DeviceState deviceState = DeviceState.OFF;
 
-  public abstract void applyCommand(String command);
+  protected void turnOn() {
+    this.deviceState = DeviceState.ON;
+  }
+
+  protected void turnOff() {
+    this.deviceState = DeviceState.OFF;
+  }
+
+  public final void executeCommand(String command) {
+    if (deviceState == DeviceState.OFF && !"on".equalsIgnoreCase(command)) {
+      throw new IllegalStateException("Device is OFF");
+    }
+    applyCommand(command);
+  }
+
+  protected abstract void applyCommand(String command);
 }
+
+
+
