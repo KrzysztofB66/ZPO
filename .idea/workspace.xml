@@ -6,27 +6,14 @@
   <component name="ChangeListManager">
     <list default="true" id="fdd362c6-211d-43d3-9094-fdb330d5df6c" name="Changes" comment="wspolpraca miedzy obeiktami (tryb night mode)">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/smart_house_v1/DTO/DeviceDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/smart_house_v1/DTO/DeviceDto.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/smart_house_v1/DTO/HouseDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/smart_house_v1/DTO/HouseDto.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/smart_house_v1/DTO/RoomDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/smart_house_v1/DTO/RoomDto.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/smart_house_v1/DTO/UserDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/smart_house_v1/DTO/UserDto.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/smart_house_v1/SmartHouseV1Application.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/smart_house_v1/SmartHouseV1Application.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/smart_house_v1/controllers/DeviceController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/smart_house_v1/controllers/DeviceController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/smart_house_v1/controllers/UserController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/smart_house_v1/controllers/UserController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/org/example/smart_house_v1/entities/Device.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/smart_house_v1/entities/Device.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/org/example/smart_house_v1/entities/House.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/smart_house_v1/entities/House.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/smart_house_v1/entities/Light.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/smart_house_v1/entities/Light.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/smart_house_v1/entities/Room.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/smart_house_v1/entities/Room.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/smart_house_v1/entities/TV.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/smart_house_v1/entities/TV.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/smart_house_v1/entities/Thermostat.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/smart_house_v1/entities/Thermostat.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/org/example/smart_house_v1/entities/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/smart_house_v1/entities/User.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/org/example/smart_house_v1/repository/DeviceRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/smart_house_v1/repository/DeviceRepository.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/org/example/smart_house_v1/repository/HouseRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/smart_house_v1/repository/HouseRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/smart_house_v1/service/DeviceService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/smart_house_v1/service/DeviceService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/smart_house_v1/service/HouseService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/smart_house_v1/service/HouseService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/smart_house_v1/service/RoomService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/smart_house_v1/service/RoomService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/smart_house_v1/service/UserService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/smart_house_v1/service/UserService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/smart_house_v1/repository/RoomRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/smart_house_v1/repository/RoomRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/smart_house_v1/repository/UserRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/smart_house_v1/repository/UserRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/application.properties" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -38,9 +25,7 @@
       <list>
         <option value="Enum" />
         <option value="Interface" />
-        <option value="JSX File" />
         <option value="Class" />
-        <option value="Record" />
       </list>
     </option>
   </component>
@@ -89,7 +74,6 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
-    "JUnit.RepositoryTest.executor": "Run",
     "RequestMappingsPanelOrder0": "0",
     "RequestMappingsPanelOrder1": "1",
     "RequestMappingsPanelWidth0": "75",
@@ -98,9 +82,7 @@
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "Spring Boot.SmartHouseV1Application.executor": "Run",
-    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
     "git-widget-placeholder": "main",
-    "junie.onboarding.icon.badge.shown": "true",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "D:/projects/java projects/smart_house_v1",
     "node.js.detected.package.eslint": "true",
@@ -112,33 +94,10 @@
     "project.structure.proportion": "0.15",
     "project.structure.side.proportion": "0.0",
     "settings.editor.selected.configurable": "application.passwordSafe",
-    "to.speed.mode.migration.done": "true",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
-  <component name="RecentsManager">
-    <key name="MoveFile.RECENT_KEYS">
-      <recent name="C:\Users\olisz\IdeaProjects\ZPO\src\test\java\org\example\smart_house_v1" />
-      <recent name="C:\Users\KB\Documents\Zaawansowane programowanie obiektowe\projekt\ZPO\frontend\src\components" />
-      <recent name="C:\Users\KB\Documents\Zaawansowane programowanie obiektowe\projekt\ZPO\frontend\src" />
-    </key>
-  </component>
-  <component name="RunManager" selected="Spring Boot.SmartHouseV1Application">
-    <configuration name="RepositoryTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="smart_house_v1" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="org.example.smart_house_v1.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="org.example.smart_house_v1" />
-      <option name="MAIN_CLASS_NAME" value="org.example.smart_house_v1.RepositoryTest" />
-      <option name="TEST_OBJECT" value="class" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
+  <component name="RunManager">
     <configuration name="SmartHouseV1Application" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
       <module name="smart_house_v1" />
       <option name="SPRING_BOOT_MAIN_CLASS" value="org.example.smart_house_v1.SmartHouseV1Application" />
@@ -146,11 +105,6 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <recent_temporary>
-      <list>
-        <item itemvalue="JUnit.RepositoryTest" />
-      </list>
-    </recent_temporary>
   </component>
   <component name="SharedIndexes">
     <attachedChunks>
@@ -172,8 +126,6 @@
       <workItem from="1765656283318" duration="81000" />
       <workItem from="1765917519739" duration="733000" />
       <workItem from="1766242455903" duration="2167000" />
-      <workItem from="1766484847189" duration="1427000" />
-      <workItem from="1766487673094" duration="9232000" />
     </task>
     <task id="LOCAL-00001" summary="wspolpraca miedzy obeiktami (tryb night mode)">
       <option name="closed" value="true" />
