@@ -1,12 +1,7 @@
 package org.example.smart_house_v1.entities;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.OneToMany;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
+
 import java.util.HashSet;
 import java.util.Set;
 import lombok.Data;
@@ -31,7 +26,7 @@ public class User {
   @Column
   private String surname;
 
-  @OneToMany
+  @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
   private Set<House> houses = new HashSet<>();
 
   public User(String email, String name, String surname) {
@@ -40,9 +35,9 @@ public class User {
     this.surname = surname;
   }
 
-  public Set<House> addHouse(House house) {
+  public void addHouse(House house) {
     houses.add(house);
-    return houses;
+    house.setUser(this);
   }
 
   public Set<House> removeHouse(House house) {
