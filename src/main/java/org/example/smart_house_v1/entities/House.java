@@ -7,8 +7,8 @@ import lombok.Data;
 import java.util.HashSet;
 import java.util.Set;
 
-@Entity
 @Data
+@Entity
 public class House {
 
   @Id
@@ -19,15 +19,15 @@ public class House {
   private String name;
 
   @ManyToOne
-  @JoinColumn(name = "user_id")
+  @JoinColumn(name = "user_id", nullable = false)
   private User user;
 
-  @OneToMany
+  @OneToMany(mappedBy = "house", cascade = CascadeType.ALL, orphanRemoval = true)
   private Set<Room> rooms = new HashSet<>();
 
-  public Set<Room> addRoom(Room room) {
+  public void addRoom(Room room) {
     rooms.add(room);
-    return rooms;
+    room.setHouse(this);
   }
 
   public Set<Room> removeRoom(Room room) {

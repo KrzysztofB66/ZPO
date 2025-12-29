@@ -9,6 +9,7 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface DeviceRepository extends JpaRepository<Device, Long> {
   Optional<Device> findByDeviceName(String deviceName);
+  List<Device> findByRoomId(Long roomId);
 //  Device updateDevice(Device device);
 //  void deleteDevice(Device device);
 //  List<Device> getAllDevices();

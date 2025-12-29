@@ -1,10 +1,20 @@
 package org.example.smart_house_v1.controllers;
 
+import org.example.smart_house_v1.DTO.CreateDeviceRequest;
+import org.example.smart_house_v1.DTO.DeviceDto;
+import org.example.smart_house_v1.DTO.DeviceMapper;
+import org.example.smart_house_v1.DTO.RenameDeviceRequest;
+import org.example.smart_house_v1.entities.Device;
+import org.example.smart_house_v1.entities.Light;
+import org.example.smart_house_v1.entities.TV;
+import org.example.smart_house_v1.entities.Thermostat;
 import org.example.smart_house_v1.service.DeviceService;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
-@RequestMapping("/devices")
+@RequestMapping("/rooms/{roomId}/devices")
 public class DeviceController {
 
     private final DeviceService deviceService;
@@ -13,12 +23,43 @@ public class DeviceController {
         this.deviceService = deviceService;
     }
 
-    @PostMapping("/{id}/command")
-    public String sendCommand(
-            @PathVariable Long id,
-            @RequestBody String command
+    @GetMapping
+    public List<DeviceDto> getDevices(@PathVariable Long roomId) {
+        return deviceService.getDevicesByRoom(roomId)
+                .stream()
+                .map(DeviceMapper::toDto)
+                .toList();
+    }
+
+    @PostMapping
+    public DeviceDto addDevice(
+            @PathVariable Long roomId,
+            @RequestBody CreateDeviceRequest request
     ) {
-        deviceService.executeCommand(id, command);
-        return "Command executed";
+        Device device = switch (request.type()) {
+            case "LIGHT" -> new Light();
+            case "TV" -> new TV();
+            case "THERMOSTAT" -> new Thermostat();
+            default -> throw new IllegalArgumentException("Unknown device type");
+        };
+
+        device.setDeviceName(request.name());
+        return DeviceMapper.toDto(deviceService.addDeviceToRoom(roomId, device));
+    }
+
+    @PutMapping("/{deviceId}")
+    public DeviceDto renameDevice(
+            @PathVariable Long deviceId,
+            @RequestBody RenameDeviceRequest request
+    ) {
+        return DeviceMapper.toDto(
+                deviceService.renameDevice(deviceId, request.name())
+        );
+    }
+
+    @DeleteMapping("/{deviceId}")
+    public void deleteDevice(@PathVariable Long deviceId) {
+        deviceService.removeDevice(deviceId);
     }
 }
+

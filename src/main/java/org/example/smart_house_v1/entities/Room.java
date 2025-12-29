@@ -1,11 +1,8 @@
 package org.example.smart_house_v1.entities;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToMany;
+import jakarta.persistence.*;
+
+import java.util.ArrayList;
 import java.util.List;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -19,30 +16,31 @@ public class Room {
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   private Long id;
 
-  @ManyToOne
+  @Column(nullable = false)
+  private String name;   // ← nazwa pokoju
+
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "house_id", nullable = false)
   private House house;
 
-  @OneToMany
-  private List<Device> devices;
+  @OneToMany(
+          mappedBy = "room",
+          cascade = CascadeType.ALL,
+          orphanRemoval = true
+  )
+  private List<Device> devices = new ArrayList<>();
 
-
-  public List<Device> addDevice(Device device) {
+  public void addDevice(Device device) {
     devices.add(device);
-    return devices;
+    device.setRoom(this);
   }
 
-  public List<Device> removeDevice(Device device) {
-    if(!devices.contains(device)){
-      return devices;
-    }
+  public void removeDevice(Device device) {
     devices.remove(device);
-    return devices;
+    device.setRoom(null);
   }
 
   public void turnOffAllDevices() {
-    if (devices != null) {
-      devices.forEach(d -> d.executeCommand("off"));
-    }
+    devices.forEach(d -> d.executeCommand("off"));
   }
-
 }
