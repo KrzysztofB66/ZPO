@@ -1,14 +1,49 @@
-package org.example.smart_house_v1.service;
+  package org.example.smart_house_v1.service;
 
-import org.example.smart_house_v1.repository.HouseRepository;
-import org.springframework.stereotype.Service;
+  import org.example.smart_house_v1.entities.House;
+  import org.example.smart_house_v1.entities.User;
+  import org.example.smart_house_v1.repository.HouseRepository;
+  import org.example.smart_house_v1.repository.UserRepository;
+  import org.springframework.stereotype.Service;
+  import org.springframework.transaction.annotation.Transactional;
 
-@Service
-public class HouseService {
+  import java.util.List;
 
-  private final HouseRepository houseRepository;
+  @Service
+  @Transactional
+  public class HouseService {
 
-  public HouseService(HouseRepository houseRepository) {
-    this.houseRepository = houseRepository;
+    private final HouseRepository houseRepository;
+    private final UserRepository userRepository;
+
+    public HouseService(HouseRepository houseRepository, UserRepository userRepository) {
+      this.houseRepository = houseRepository;
+      this.userRepository = userRepository;
+    }
+
+    public List<House> getHousesByUser(Long userId) {
+      return houseRepository.findByUserId(userId);
+    }
+
+    public House createHouse(Long userId, String name) {
+      User user = userRepository.findById(userId)
+              .orElseThrow(() -> new RuntimeException("User not found"));
+
+      House house = new House(name, user);
+      return houseRepository.save(house);
+    }
+
+    public void deleteHouse(Long houseId) {
+      House house = houseRepository.findById(houseId)
+              .orElseThrow(() -> new RuntimeException("House not found with id: " + houseId));
+      houseRepository.delete(house);
+    }
+
+    public House renameHouse(Long houseId, String name) {
+      House house = houseRepository.findById(houseId)
+              .orElseThrow(() -> new RuntimeException("House not found"));
+      house.setName(name);
+      return house;
+    }
   }
-}
+

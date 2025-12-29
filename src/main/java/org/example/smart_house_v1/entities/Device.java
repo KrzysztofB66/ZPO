@@ -5,7 +5,6 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @Entity
-@DiscriminatorValue("DEVICE")
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 @DiscriminatorColumn(name = "device_type")
 @Data
@@ -20,7 +19,12 @@ public abstract class Device {
   private String deviceName;
 
   @Enumerated(EnumType.STRING)
+  @Column(nullable = false)
   private DeviceState deviceState = DeviceState.OFF;
+
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "room_id", nullable = false)
+  private Room room;
 
   protected void turnOn() {
     this.deviceState = DeviceState.ON;
@@ -39,6 +43,3 @@ public abstract class Device {
 
   protected abstract void applyCommand(String command);
 }
-
-
-

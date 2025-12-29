@@ -11,6 +11,7 @@ import org.springframework.stereotype.Repository;
 public interface HouseRepository extends JpaRepository<House, Long> {
   Optional<House> getHouseByUserEmail(String email);
   List<House> findByUser(User user);
+  List<House> findByUserId(Long userId);
 //  House updateHouse(House house);
 //  void deleteHouse(House house);
 //  List<House> getAllHouses();
