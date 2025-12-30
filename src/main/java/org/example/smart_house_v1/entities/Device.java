@@ -9,7 +9,7 @@ import lombok.NoArgsConstructor;
 @DiscriminatorColumn(name = "device_type")
 @Data
 @NoArgsConstructor
-public abstract class Device {
+public abstract class Device implements ModeAware {
 
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -19,7 +19,12 @@ public abstract class Device {
   private String deviceName;
 
   @Enumerated(EnumType.STRING)
+  @Column(nullable = false)
   private DeviceState deviceState = DeviceState.OFF;
+
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "room_id", nullable = false)
+  private Room room;
 
   protected void turnOn() {
     this.deviceState = DeviceState.ON;
@@ -30,14 +35,35 @@ public abstract class Device {
   }
 
   public final void executeCommand(String command) {
-    if (deviceState == DeviceState.OFF && !"on".equalsIgnoreCase(command)) {
+
+    if ("off".equalsIgnoreCase(command)) {
+      turnOff();
+      return;
+    }
+
+    if ("on".equalsIgnoreCase(command)) {
+      turnOn();
+      return;
+    }
+
+    if (deviceState == DeviceState.OFF) {
       throw new IllegalStateException("Device is OFF");
     }
+
     applyCommand(command);
   }
 
+  public void executeCommandOff() {
+    turnOff();
+  }
+
   protected abstract void applyCommand(String command);
+
+  @Override
+  public void applyMode(HouseMode mode) {
+    if (mode == HouseMode.AWAY || mode == HouseMode.NIGHT) {
+      turnOff();
+    }
+  }
+
 }
-
-
-

@@ -1,5 +1,4 @@
 package org.example.smart_house_v1.DTO;
 
-public class RoomDto {
+public record RoomDto(Long id, String name) {}
 
-}

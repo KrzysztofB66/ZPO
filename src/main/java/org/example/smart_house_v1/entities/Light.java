@@ -1,12 +1,15 @@
 package org.example.smart_house_v1.entities;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
+import lombok.Data;
 
 @Entity
+@Data
 @DiscriminatorValue("LIGHT")
 public class Light extends Device {
-
+    @Column
     private int brightness = 50;
 
     @Override
@@ -18,6 +21,27 @@ public class Light extends Device {
             case "dim" -> brightness = Math.max(brightness - 10, 0);
         }
     }
+
+    @Override
+    public void applyMode(HouseMode mode) {
+        switch (mode) {
+            case NIGHT -> turnOff();
+            case HOME -> {
+                turnOn();
+                setBrightness(50);
+            }
+            case MOVIE -> {
+                turnOn();
+                setBrightness(20);
+            }
+            case ECO -> {
+                turnOn();
+                setBrightness(30);
+            }
+            default -> turnOff();
+        }
+    }
+
 }
 
 
