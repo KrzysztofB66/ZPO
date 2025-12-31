@@ -37,7 +37,7 @@ Aplikacja **Smart House v1** umożliwia zarządzanie inteligentnym domem. Pozwal
 <p align="center">
  <img src="images/frontend.png" >
 </p>
-7. Przejdź do dowolnej przeglądarki i w pasek adresu wklej link http://localhost:5173/.  
+7. Przejdź do dowolnej przeglądarki i w pasek adresu wklej link http://localhost:5173/.   
 8. Możesz już korzystać z aplikacji.
 
 ## 5. Wykorzystane narzędzia i biblioteki
