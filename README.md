@@ -48,7 +48,7 @@ Dodatkowo zaimplementowano tryb nocny, który wyłącza wszystkie urządzenia w 
 8. Możesz już korzystać z aplikacji.
 
 ## 5. Wykorzystane narzędzia i biblioteki
-# Pakiety, narzędzia
+### Pakiety, narzędzia
 - Spring Framework 4.0.0
   - Spring Boot – JPA
   - Spring Boot – WebMVC
@@ -59,7 +59,7 @@ Dodatkowo zaimplementowano tryb nocny, który wyłącza wszystkie urządzenia w 
 - Vite v7.3.0 (server developerski dla frontendu)
 - React 19.2.3
 
-# Wtyczki
+### Wtyczki
 - Maven Compiler Plugin
 - Spring Boot Maven Plugin
 
