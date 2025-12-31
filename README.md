@@ -6,10 +6,10 @@ Aplikacja **Smart House v1** umożliwia zarządzanie inteligentnym domem. Pozwal
 
 
 ## 2. Funkcjonalności aplikacji
-Aplikacja umożliwia rejestrację nowych użytkowników oraz logowanie istniejących do systemu zarządzania inteligentnymi urządzeniami domowymi.
-Po zalogowaniu użytkownik może definiować budynki oraz pokoje w ich obrębie. Nazwy budynków i pokoi można zmieniać w dowolnym momencie, a także usuwać je w razie potrzeby.  
-Do pokoi użytkownik może dodawać różne rodzaje urządzeń, nadając im własne nazwy. Urządzenia można również w każdej chwili usuwać lub modyfikować. Każde urządzenie posiada parametry sterujące (np. temperatura w przypadku termostatu), które można zmieniać po włączeniu urządzenia.  
-Dodatkowo zaimplementowano tryb nocny, który wyłącza wszystkie urządzenia w domu. Przykładowy wygląd panelu sterowania został przedstawiony na zdjęciu.  
+- Aplikacja umożliwia rejestrację nowych użytkowników oraz logowanie istniejących do systemu zarządzania inteligentnymi urządzeniami domowymi.
+- Po zalogowaniu użytkownik może definiować budynki oraz pokoje w ich obrębie. Nazwy budynków i pokoi można zmieniać w dowolnym momencie, a także usuwać je w razie potrzeby.  
+- Do pokoi użytkownik może dodawać różne rodzaje urządzeń, nadając im własne nazwy. Urządzenia można również w każdej chwili usuwać lub modyfikować. Każde urządzenie posiada parametry sterujące (np. temperatura w przypadku termostatu), które można zmieniać po włączeniu urządzenia.  
+- Dodatkowo zaimplementowano tryb nocny, który wyłącza wszystkie urządzenia w domu. Przykładowy wygląd panelu sterowania został przedstawiony na zdjęciu.  
 
 <p>
  <img src="images/przykladowy_widok_panelu.png" >
@@ -74,7 +74,8 @@ Dodatkowo zaimplementowano tryb nocny, który wyłącza wszystkie urządzenia w 
 ## 7. Schemat bazy danych
  <p align="center">
   <img src="images/schemat_smart_house.png">
-</p>
+</p>  
+
 ## 8. Autorzy
 
 
