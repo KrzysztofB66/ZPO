@@ -6,9 +6,14 @@ Aplikacja **Smart House v1** umożliwia zarządzanie inteligentnym domem. Pozwal
 
 
 ## 2. Funkcjonalności aplikacji
- 
+Aplikacja umożliwia rejestrację nowych użytkowników oraz logowanie istniejących do systemu zarządzania inteligentnymi urządzeniami domowymi.
+Po zalogowaniu użytkownik może definiować budynki oraz pokoje w ich obrębie. Nazwy budynków i pokoi można zmieniać w dowolnym momencie, a także usuwać je w razie potrzeby.  
+Do pokoi użytkownik może dodawać różne rodzaje urządzeń, nadając im własne nazwy. Urządzenia można również w każdej chwili usuwać lub modyfikować. Każde urządzenie posiada parametry sterujące (np. temperatura w przypadku termostatu), które można zmieniać po włączeniu urządzenia.  
+Dodatkowo zaimplementowano tryb nocny, który wyłącza wszystkie urządzenia w domu. Przykładowy wygląd panelu sterowania został przedstawiony na zdjęciu.  
 
-
+<p>
+ <img src="images/przykladowy_widok_panelu.png" >
+</p>
 
 ## 3. Wymagania systemowe i sprzętowe
 - **System operacyjny:** Windows 10/11, Linux, macOS  
@@ -37,7 +42,8 @@ Aplikacja **Smart House v1** umożliwia zarządzanie inteligentnym domem. Pozwal
 <p align="center">
  <img src="images/frontend.png" >
 </p>
-7. Przejdź do dowolnej przeglądarki i w pasek adresu wklej link http://localhost:5173/.   
+7. Przejdź do dowolnej przeglądarki i w pasek adresu wklej link http://localhost:5173/. 
+<p> </p>
 8. Możesz już korzystać z aplikacji.
 
 ## 5. Wykorzystane narzędzia i biblioteki
