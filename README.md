@@ -34,6 +34,7 @@ Dodatkowo zaimplementowano tryb nocny, który wyłącza wszystkie urządzenia w 
 <img src="images/modules.png" >
 </p>
 4. Uruchom projekt z poziomu środowiska developerskiego. Jeśli chcesz uruchomić projekt z wiersza poleceń, dodaj Maven do zmiennych środowiskowych (instrukcja https://stackoverflow.com/questions/45119595/how-to-add-maven-to-the-path-variable). Uruchom backend komendą mvn spring-boot:run.
+<p></p>
 5. Jeśli backend uruchomi się poprawnie, wyjście z konsoli powinno wyglądać tak jak na zdjęciu poniżej.
 <p align="center">
 <img src="images/backend.png" >
@@ -47,7 +48,20 @@ Dodatkowo zaimplementowano tryb nocny, który wyłącza wszystkie urządzenia w 
 8. Możesz już korzystać z aplikacji.
 
 ## 5. Wykorzystane narzędzia i biblioteki
+# Pakiety, narzędzia
+- Spring Framework 4.0.0
+  - Spring Boot – JPA
+  - Spring Boot – WebMVC
+  - Spring Boot – testowanie JPA
+  - Spring Boot – testowanie WebMVC
+- MySQL Connector
+- Lombok
+- Vite v7.3.0 (server developerski dla frontendu)
+- React 19.2.3
 
+# Wtyczki
+- Maven Compiler Plugin
+- Spring Boot Maven Plugin
 
 ## 6. Programowanie obiektowe
 - **Dziedziczenie:** Device: Light, TV, Thermostat
