@@ -1,7 +1,7 @@
 # Smart House 
 
 ## 1. Przeznaczenie aplikacji
-Aplikacja **Smart House v1** umożliwia zarządzanie inteligentnym domem. Pozwala użytkownikom kontrolować urządzenia w poszczególnych pokojach, monitorować stan domu i włączać tryby automatyzacji.
+Aplikacja **Smart House** umożliwia zarządzanie inteligentnym domem. Pozwala użytkownikom kontrolować urządzenia w poszczególnych pokojach, monitorować stan domu i włączać tryby automatyzacji.
 
 
 
