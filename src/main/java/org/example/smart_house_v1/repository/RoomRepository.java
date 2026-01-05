@@ -7,7 +7,7 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface RoomRepository extends JpaRepository<Room, Long> {
-  Room updateRoom(Room room);
-  void deleteRoom(Room room);
-  List<Room> getAllRooms();
+//  Room updateRoom(Room room);
+//  void deleteRoom(Room room);
+//  List<Room> getAllRooms();
 }
