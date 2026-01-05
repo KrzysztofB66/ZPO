@@ -5,6 +5,7 @@ import HouseRooms from "./HouseRooms";
 export default function UserHouses({ userId }) {
     const [houses, setHouses] = useState([]);
     const [name, setName] = useState("");
+    const [refreshKey, setRefreshKey] = useState(0);
 
     useEffect(() => {
         api.get(`/houses/${userId}`).then(res => setHouses(res.data));
@@ -32,7 +33,7 @@ export default function UserHouses({ userId }) {
 
     const nightMode = (houseId) => {
         api.post(`/houses/${houseId}/night-mode`).then(() => {
-            api.get(`/houses/${userId}`).then(res => setHouses(res.data));
+            setRefreshKey(prev => prev + 1);
         });
     };
 
@@ -50,7 +51,7 @@ export default function UserHouses({ userId }) {
                         onChange={e => renameHouse(h.id, e.target.value)}
                     />
                     <button onClick={() => deleteHouse(h.id)}>Usuń</button>
-                    <HouseRooms houseId={h.id} />
+                    <HouseRooms houseId={h.id} refreshKey={refreshKey} />
 
                     <button onClick={() => nightMode(h.id)}>Tryb nocny
                     </button>

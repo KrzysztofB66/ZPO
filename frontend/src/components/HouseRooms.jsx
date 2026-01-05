@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { api } from "../api";
 import RoomDevices from "./RoomDevices";
 
-export default function HouseRooms({ houseId }) {
+export default function HouseRooms({ houseId, refreshKey }) {
     const [rooms, setRooms] = useState([]);
     const [name, setName] = useState("");
 
@@ -42,7 +42,7 @@ export default function HouseRooms({ houseId }) {
                         onChange={e => renameRoom(r.id, e.target.value)}
                     />
                     <button onClick={() => deleteRoom(r.id)}>Usuń</button>
-                    <RoomDevices roomId={r.id} />
+                    <RoomDevices roomId={r.id} refreshKey={refreshKey} />
                 </div>
             ))}
 

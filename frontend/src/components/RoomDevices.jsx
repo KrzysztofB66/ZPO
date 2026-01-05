@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { api } from "../api";
 
-export default function RoomDevices({ roomId }) {
+export default function RoomDevices({ roomId, refreshKey }) {
     const [devices, setDevices] = useState([]);
     const [name, setName] = useState("");
     const [type, setType] = useState("LIGHT");
@@ -9,7 +9,7 @@ export default function RoomDevices({ roomId }) {
     useEffect(() => {
         api.get(`/rooms/${roomId}/devices`)
             .then(res => setDevices(res.data));
-    }, [roomId]);
+    }, [roomId, refreshKey]);
 
     //crud
 
