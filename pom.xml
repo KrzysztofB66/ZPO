@@ -40,7 +40,6 @@
       <version>8.0.33</version>
     </dependency>
 
-    <!-- Lombok: compile-time only -->
     <dependency>
       <groupId>org.projectlombok</groupId>
       <artifactId>lombok</artifactId>
@@ -64,8 +63,6 @@
 
   <build>
     <plugins>
-
-      <!-- Ensure Lombok annotation processing works reliably -->
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-compiler-plugin</artifactId>
