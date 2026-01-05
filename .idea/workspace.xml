@@ -4,16 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="fdd362c6-211d-43d3-9094-fdb330d5df6c" name="Changes" comment="wspolpraca miedzy obeiktami (tryb night mode)">
+    <list default="true" id="59bdc32d-f3d5-48a0-967e-17c6fc8e57b4" name="Changes" comment="Added documentation components">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/smart_house_v1/entities/Device.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/smart_house_v1/entities/Device.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/smart_house_v1/entities/House.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/smart_house_v1/entities/House.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/smart_house_v1/entities/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/smart_house_v1/entities/User.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/smart_house_v1/repository/DeviceRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/smart_house_v1/repository/DeviceRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/smart_house_v1/repository/HouseRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/smart_house_v1/repository/HouseRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/smart_house_v1/repository/RoomRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/smart_house_v1/repository/RoomRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/smart_house_v1/repository/UserRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/smart_house_v1/repository/UserRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/application.properties" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -23,40 +15,28 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="Enum" />
-        <option value="Interface" />
-        <option value="Class" />
+        <option value="AnnotationType" />
       </list>
     </option>
   </component>
   <component name="Git.Settings">
-    <excluded-from-favorite>
-      <branch-storage>
-        <map>
-          <entry type="LOCAL">
-            <value>
-              <list>
-                <branch-info repo="$PROJECT_DIR$" source="master" />
-              </list>
-            </value>
-          </entry>
-        </map>
-      </branch-storage>
-    </excluded-from-favorite>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="GitHubPullRequestSearchHistory">{
   &quot;lastFilter&quot;: {
     &quot;state&quot;: &quot;OPEN&quot;,
-    &quot;assignee&quot;: &quot;alexplained&quot;
+    &quot;assignee&quot;: &quot;KrzysztofB66&quot;
   }
 }</component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/KrzysztofB66/ZPO.git",
-    "accountId": "c8346937-6594-4ee1-896e-aaa416bb7470"
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/KrzysztofB66/ZPO.git&quot;,
+    &quot;accountId&quot;: &quot;99ff407e-1659-41b0-9ba6-88352f833fa3&quot;
   }
-}]]></component>
+}</component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="jar://$MAVEN_REPOSITORY$/org/springframework/boot/spring-boot-web-server/4.0.0/spring-boot-web-server-4.0.0.jar!/org/springframework/boot/web/server/servlet/ServletWebServerFactory.class" root0="SKIP_INSPECTION" />
+  </component>
   <component name="MavenImportPreferences">
     <option name="generalSettings">
       <MavenGeneralSettings>
@@ -64,76 +44,122 @@
       </MavenGeneralSettings>
     </option>
   </component>
+  <component name="McpProjectServerCommands">
+    <commands />
+    <urls />
+  </component>
   <component name="ProjectColorInfo">{
-  &quot;associatedIndex&quot;: 6
+  &quot;associatedIndex&quot;: 7
 }</component>
-  <component name="ProjectId" id="36ZcTAANxKInUsKbNyeNmIuZmo5" />
+  <component name="ProjectId" id="37YZx90Nxxd6J19I14GzHyWZEZQ" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
-    "RequestMappingsPanelOrder0": "0",
-    "RequestMappingsPanelOrder1": "1",
-    "RequestMappingsPanelWidth0": "75",
-    "RequestMappingsPanelWidth1": "75",
+    "Application.SmartHouseV1Application.executor": "Run",
+    "Maven.smart_house_v1 [clean,compile].executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.MCP Project settings loaded": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "Spring Boot.SmartHouseV1Application.executor": "Run",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
     "git-widget-placeholder": "main",
+    "junie.onboarding.icon.badge.shown": "true",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "D:/projects/java projects/smart_house_v1",
+    "last_opened_file_path": "C:/Users/KB/Documents/Zaawansowane programowanie obiektowe/projekt/ZPO",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Modules",
+    "project.structure.last.edited": "SDKs",
     "project.structure.proportion": "0.15",
-    "project.structure.side.proportion": "0.0",
-    "settings.editor.selected.configurable": "application.passwordSafe",
+    "project.structure.side.proportion": "0.2",
+    "settings.editor.selected.configurable": "configurable.group.language",
+    "to.speed.mode.migration.done": "true",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
+  <component name="RecentsManager">
+    <key name="CreateClassDialog.RecentsKey">
+      <recent name="org.example.smart_house_v1" />
+    </key>
+  </component>
+  <component name="RunAnythingCache">
+    <myKeys>
+      <visibility group="Gradle Tasks" flag="true" />
+      <visibility group="Grunt" flag="true" />
+      <visibility group="Gulp" flag="true" />
+      <visibility group="HTTP Requests" flag="true" />
+      <visibility group="Maven Goals" flag="true" />
+      <visibility group="Node.js" flag="true" />
+      <visibility group="Recent projects" flag="true" />
+      <visibility group="Run Configurations" flag="true" />
+      <visibility group="npm" flag="true" />
+      <visibility group="pnpm" flag="true" />
+      <visibility group="yarn" flag="true" />
+    </myKeys>
+    <option name="myCommands">
+      <command value="mvn clean compile" />
+    </option>
+  </component>
   <component name="RunManager">
-    <configuration name="SmartHouseV1Application" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+    <configuration name="SmartHouseV1Application" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="ALTERNATIVE_JRE_PATH" value="corretto-21" />
+      <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
+      <option name="MAIN_CLASS_NAME" value="org.example.smart_house_v1.SmartHouseV1Application" />
       <module name="smart_house_v1" />
-      <option name="SPRING_BOOT_MAIN_CLASS" value="org.example.smart_house_v1.SmartHouseV1Application" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="org.example.smart_house_v1.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <configuration default="true" type="JetRunConfigurationType">
+      <module name="ZPO" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Application.SmartHouseV1Application" />
+      </list>
+    </recent_temporary>
   </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-jdk-30f59d01ecdd-cffe25b9f5b3-intellij.indexing.shared.core-IU-253.28294.334" />
-        <option value="bundled-js-predefined-d6986cc7102b-c7e53b3be11b-JavaScript-IU-253.28294.334" />
+        <option value="bundled-jdk-30f59d01ecdd-26cb7f24e5b0-intellij.indexing.shared.core-IU-253.29346.138" />
+        <option value="bundled-js-predefined-d6986cc7102b-9b0f141eb926-JavaScript-IU-253.29346.138" />
       </set>
     </attachedChunks>
   </component>
-  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
-      <changelist id="fdd362c6-211d-43d3-9094-fdb330d5df6c" name="Changes" comment="" />
-      <created>1765217542008</created>
+      <changelist id="59bdc32d-f3d5-48a0-967e-17c6fc8e57b4" name="Changes" comment="" />
+      <created>1767082208746</created>
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
-      <updated>1765217542008</updated>
-      <workItem from="1765217543090" duration="13833000" />
-      <workItem from="1765656283318" duration="81000" />
-      <workItem from="1765917519739" duration="733000" />
-      <workItem from="1766242455903" duration="2167000" />
+      <updated>1767082208746</updated>
+      <workItem from="1767082209978" duration="2724000" />
+      <workItem from="1767171965801" duration="2543000" />
     </task>
-    <task id="LOCAL-00001" summary="wspolpraca miedzy obeiktami (tryb night mode)">
+    <task id="LOCAL-00001" summary="Added documentation components">
       <option name="closed" value="true" />
-      <created>1766072220298</created>
+      <created>1767172216119</created>
       <option name="number" value="00001" />
       <option name="presentableId" value="LOCAL-00001" />
       <option name="project" value="LOCAL" />
-      <updated>1766072220298</updated>
+      <updated>1767172216119</updated>
     </task>
     <option name="localTasksCounter" value="2" />
     <servers />
@@ -141,19 +167,12 @@
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
-  <component name="Vcs.Log.Tabs.Properties">
-    <option name="TAB_STATES">
-      <map>
-        <entry key="MAIN">
-          <value>
-            <State />
-          </value>
-        </entry>
-      </map>
-    </option>
-  </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="wspolpraca miedzy obeiktami (tryb night mode)" />
-    <option name="LAST_COMMIT_MESSAGE" value="wspolpraca miedzy obeiktami (tryb night mode)" />
+    <MESSAGE value="Added documentation components" />
+    <option name="LAST_COMMIT_MESSAGE" value="Added documentation components" />
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
   </component>
 </project>
