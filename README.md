@@ -9,7 +9,7 @@ Aplikacja **Smart House** umożliwia zarządzanie inteligentnym domem. Pozwala u
 - Aplikacja umożliwia rejestrację nowych użytkowników oraz logowanie istniejących do systemu zarządzania inteligentnymi urządzeniami domowymi.
 - Po zalogowaniu użytkownik może definiować budynki oraz pokoje w ich obrębie. Nazwy budynków i pokoi można zmieniać w dowolnym momencie, a także usuwać je w razie potrzeby.  
 - Do pokoi użytkownik może dodawać różne rodzaje urządzeń, nadając im własne nazwy. Urządzenia można również w każdej chwili usuwać lub modyfikować. Każde urządzenie posiada parametry sterujące (np. temperatura w przypadku termostatu), które można zmieniać po włączeniu urządzenia.  
-- Dodatkowo zaimplementowano tryb nocny, który wyłącza wszystkie urządzenia w domu. Przykładowy wygląd panelu sterowania został przedstawiony na zdjęciu.  
+- Dodatkowo zaimplementowano system trybów domu (HouseMode), który pozwala na sterowanie zachowaniem wszystkich urządzeń w zależności od wybranego trybu (przkładowo NIGHT wyłącza urządzenia). Przykładowy wygląd panelu sterowania został przedstawiony na zdjęciu.
 
 <p>
  <img src="images/przykladowy_widok_panelu.png" >
@@ -64,11 +64,11 @@ Aplikacja **Smart House** umożliwia zarządzanie inteligentnym domem. Pozwala u
 - Spring Boot Maven Plugin
 
 ## 6. Programowanie obiektowe
-- **Dziedziczenie:** Device: Light, TV, Thermostat
-- **Polimorfizm:** metoda executeCommand działa różnie w zależności od typu urządzenia
-- **Hermetyzacja:** prywatne pola z getterami/setterami
-- **Abstrakcja:** serwis DeviceService i repozytoria ukrywają implementację
-- **Agregacja/Kompozycja:** House zawiera Room, a Room zawiera Device
+- **Dziedziczenie:** Klasa Device jest bazą dla Light, TV i Thermostat. Dzięki temu wszystkie urządzenia dziedziczą wspólne właściwości i metody. Każde urządzenie może też inaczej reagować na tryby domu (HouseMode) poprzez własną implementację metody applyMode.
+- **Polimorfizm:** Metoda executeCommand zachowuje się inaczej w zależności od typu urządzenia (Light, TV, Thermostat). Podobnie działa metoda applyMode, to samo wywołanie powoduje różne efekty w zależności od typu urządzenia, co pozwala w prosty sposób zmieniać zachowanie całego domu w danym trybie.
+- **Hermetyzacja:** Pola są prywatne i dostępne przez gettery i settery. House nie ingeruje w szczegóły działania urządzeń, a logika reagowania na tryby domu jest ukryta wewnątrz poszczególnych klas urządzeń.
+- **Abstrakcja:** Serwis DeviceService i repozytoria ukrywają szczegóły dostępu do danych. Interfejs ModeAware definiuje, że urządzenie reaguje na tryby domu, bez ujawniania, w jaki sposób to robi. House zarządza pokojami i urządzeniami, nie musząc znać dokładnych typów urządzeń.
+- **Agregacja/Kompozycja:** House zawiera Room, a Room zawiera Device. Relacje House -> Room -> Device pokazują kompozycję i kontrolę nad cyklem życia obiektów, np. usunięcie pokoju automatycznie usuwa jego urządzenia.
 
 
 ## 7. Schemat bazy danych
@@ -77,5 +77,8 @@ Aplikacja **Smart House** umożliwia zarządzanie inteligentnym domem. Pozwala u
 </p>  
 
 ## 8. Autorzy
-
+- Aleksandra Jadzewicz
+- Krzysztof Bielawski
+- Andrei Bychek
+- Łukasz Gilewski
 
