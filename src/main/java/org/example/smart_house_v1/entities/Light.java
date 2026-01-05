@@ -21,6 +21,27 @@ public class Light extends Device {
             case "dim" -> brightness = Math.max(brightness - 10, 0);
         }
     }
+
+    @Override
+    public void applyMode(HouseMode mode) {
+        switch (mode) {
+            case NIGHT -> turnOff();
+            case HOME -> {
+                turnOn();
+                setBrightness(50);
+            }
+            case MOVIE -> {
+                turnOn();
+                setBrightness(20);
+            }
+            case ECO -> {
+                turnOn();
+                setBrightness(30);
+            }
+            default -> turnOff();
+        }
+    }
+
 }
 
 

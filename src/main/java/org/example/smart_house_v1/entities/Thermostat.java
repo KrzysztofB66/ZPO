@@ -25,6 +25,29 @@ public class Thermostat extends Device {
             }
         }
     }
+
+    @Override
+    public void applyMode(HouseMode mode) {
+        switch (mode) {
+            case NIGHT -> {
+                turnOn();
+                setTemperature(18);
+            }
+            case HOME -> {
+                turnOn();
+                setTemperature(22);
+            }
+            case AWAY -> {
+                turnOff();
+                setTemperature(16);
+            }
+            case ECO -> {
+                turnOn();
+                setTemperature(19);
+            }
+        }
+    }
+
 }
 
 

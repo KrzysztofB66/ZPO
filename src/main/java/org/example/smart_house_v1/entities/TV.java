@@ -22,6 +22,18 @@ public class TV extends Device {
       default -> throw new IllegalArgumentException("Unknown TV command");
     }
   }
+
+  @Override
+  public void applyMode(HouseMode mode) {
+    switch (mode) {
+      case MOVIE -> {
+        turnOn();
+        setVolume(15);
+      }
+      default -> turnOff();
+    }
+  }
+
 }
 
 
