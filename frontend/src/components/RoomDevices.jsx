@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { api } from "../api";
 
-export default function RoomDevices({ roomId, refreshKey }) {
+export default function RoomDevices({ roomId, modeTrigger }) {
     const [devices, setDevices] = useState([]);
     const [name, setName] = useState("");
     const [type, setType] = useState("LIGHT");
@@ -9,9 +9,8 @@ export default function RoomDevices({ roomId, refreshKey }) {
     useEffect(() => {
         api.get(`/rooms/${roomId}/devices`)
             .then(res => setDevices(res.data));
-    }, [roomId, refreshKey]);
+    }, [roomId, modeTrigger]);
 
-    //crud
 
     const addDevice = () => {
         if (!name.trim()) return;
@@ -35,7 +34,7 @@ export default function RoomDevices({ roomId, refreshKey }) {
             );
     };
 
-    //sterowanie
+    // ----------------- STEROWANIE -----------------
 
     const sendCommand = (deviceId, command) => {
         api.post(`/rooms/${roomId}/devices/${deviceId}/command`, { command })
@@ -59,7 +58,7 @@ export default function RoomDevices({ roomId, refreshKey }) {
                         marginBottom: 8
                     }}
                 >
-                    {/*nazwa usuń*/}
+                    {/* nazwa */}
                     <input
                         value={d.name}
                         onChange={e => renameDevice(d.id, e.target.value)}
@@ -67,16 +66,20 @@ export default function RoomDevices({ roomId, refreshKey }) {
                     <b> ({d.type}) </b>
                     <button onClick={() => deleteDevice(d.id)}>Usuń</button>
 
-                    {/*on/off*/}
+                    {/* on/off */}
                     <div>
-                        <button onClick={() => sendCommand(d.id, "on")}>ON</button>
-                        <button onClick={() => sendCommand(d.id, "off")}>OFF</button>
+                        <button onClick={() => sendCommand(d.id, "on")}>
+                            ON
+                        </button>
+                        <button onClick={() => sendCommand(d.id, "off")}>
+                            OFF
+                        </button>
                         <span style={{ marginLeft: 8 }}>
                             Stan: <b>{d.state}</b>
                         </span>
                     </div>
 
-                    {/*light*/}
+                    {/* LIGHT */}
                     {d.type === "Light" && (
                         <div>
                             <div>Jasność: {d.brightness}</div>
@@ -85,7 +88,7 @@ export default function RoomDevices({ roomId, refreshKey }) {
                         </div>
                     )}
 
-                    {/*termostat*/}
+                    {/* THERMOSTAT */}
                     {d.type === "Thermostat" && (
                         <div>
                             <div>Temperatura: {d.temperature}°C</div>
@@ -101,7 +104,7 @@ export default function RoomDevices({ roomId, refreshKey }) {
                         </div>
                     )}
 
-                    {/*tv*/}
+                    {/* TV */}
                     {d.type === "TV" && (
                         <div>
                             <div>Głośność: {d.volume}</div>
@@ -112,7 +115,7 @@ export default function RoomDevices({ roomId, refreshKey }) {
                 </div>
             ))}
 
-            {/*Dodawnie*/}
+            {/* DODAWANIE */}
             <input
                 placeholder="Nazwa urządzenia"
                 value={name}
@@ -129,4 +132,3 @@ export default function RoomDevices({ roomId, refreshKey }) {
         </div>
     );
 }
-

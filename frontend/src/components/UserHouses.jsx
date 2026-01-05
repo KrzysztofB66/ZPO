@@ -2,59 +2,66 @@ import { useEffect, useState } from "react";
 import { api } from "../api";
 import HouseRooms from "./HouseRooms";
 
+const MODES = ["HOME", "NIGHT", "AWAY", "MOVIE", "ECO"];
+
 export default function UserHouses({ userId }) {
     const [houses, setHouses] = useState([]);
     const [name, setName] = useState("");
-    const [refreshKey, setRefreshKey] = useState(0);
+    const [modeTrigger, setModeTrigger] = useState(0);
 
     useEffect(() => {
-        api.get(`/houses/${userId}`).then(res => setHouses(res.data));
+        api.get(`/houses/${userId}`)
+            .then(res => setHouses(res.data));
     }, [userId]);
 
-    const addHouse = () => {
-        api.post(`/houses/${userId}`, { name })
-            .then(res => setHouses(prev => [...prev, res.data]));
-        setName("");
-    };
-
-    const deleteHouse = (id) => {
-        api.delete(`/houses/${id}`)
-            .then(() => setHouses(prev => prev.filter(h => h.id !== id)));
-    };
-
-    const renameHouse = (id, newName) => {
-        api.put(`/houses/${id}`, { name: newName })
-            .then(res =>
+    const setMode = (houseId, mode) => {
+        api.post(`/houses/${houseId}/mode`, { mode })
+            .then(res => {
                 setHouses(prev =>
-                    prev.map(h => h.id === id ? res.data : h)
-                )
-            );
+                    prev.map(h => h.id === houseId ? res.data : h)
+                );
+
+                setModeTrigger(prev => prev + 1);
+            });
     };
-
-    const nightMode = (houseId) => {
-        api.post(`/houses/${houseId}/night-mode`).then(() => {
-            setRefreshKey(prev => prev + 1);
-        });
-    };
-
-
-
 
     return (
         <div>
             <h2>Domy</h2>
 
             {houses.map(h => (
-                <div key={h.id}>
-                    <input
-                        value={h.name}
-                        onChange={e => renameHouse(h.id, e.target.value)}
-                    />
-                    <button onClick={() => deleteHouse(h.id)}>Usuń</button>
-                    <HouseRooms houseId={h.id} refreshKey={refreshKey} />
+                <div
+                    key={h.id}
+                    style={{ border: "1px solid #ddd", padding: 10, marginBottom: 10 }}
+                >
+                    <h3>
+                        {h.name}
+                        {h.mode && (
+                            <span style={{ marginLeft: 10 }}>
+                                (tryb: <b>{h.mode}</b>)
+                            </span>
+                        )}
+                    </h3>
 
-                    <button onClick={() => nightMode(h.id)}>Tryb nocny
-                    </button>
+                    <div style={{ marginBottom: 10 }}>
+                        {MODES.map(m => (
+                            <button
+                                key={m}
+                                onClick={() => setMode(h.id, m)}
+                                style={{
+                                    marginRight: 6,
+                                    fontWeight: h.mode === m ? "bold" : "normal"
+                                }}
+                            >
+                                {m}
+                            </button>
+                        ))}
+                    </div>
+
+                    <HouseRooms
+                        houseId={h.id}
+                        modeTrigger={modeTrigger}
+                    />
                 </div>
             ))}
 
@@ -63,10 +70,15 @@ export default function UserHouses({ userId }) {
                 value={name}
                 onChange={e => setName(e.target.value)}
             />
-            <button onClick={addHouse}>Dodaj dom</button>
-
-
-
+            <button
+                onClick={() => {
+                    api.post(`/houses/${userId}`, { name })
+                        .then(res => setHouses(prev => [...prev, res.data]));
+                    setName("");
+                }}
+            >
+                Dodaj dom
+            </button>
         </div>
     );
 }

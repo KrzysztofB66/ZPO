@@ -1,9 +1,6 @@
 package org.example.smart_house_v1.controllers;
 
-import org.example.smart_house_v1.DTO.HouseDto;
-import org.example.smart_house_v1.DTO.CreateHouseRequest;
-import org.example.smart_house_v1.DTO.HouseMapper;
-import org.example.smart_house_v1.DTO.RenameHouseRequest;
+import org.example.smart_house_v1.DTO.*;
 import org.example.smart_house_v1.entities.House;
 import org.example.smart_house_v1.service.HouseService;
 import org.springframework.http.ResponseEntity;
@@ -63,6 +60,15 @@ public class HouseController {
         );
     }
 
+    @PostMapping("/{houseId}/mode")
+    public HouseDto setMode(
+            @PathVariable Long houseId,
+            @RequestBody SetHouseModeRequest request
+    ) {
+        return HouseMapper.toDto(
+                houseService.setMode(houseId, request.mode())
+        );
+    }
 
 
 }

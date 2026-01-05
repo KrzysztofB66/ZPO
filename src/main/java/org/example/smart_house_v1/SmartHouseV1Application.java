@@ -6,7 +6,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
-@SpringBootApplication  // <-- TO JEST KLUCZOWE
+@SpringBootApplication
 public class SmartHouseV1Application {
 
   public static void main(String[] args) {
@@ -18,11 +18,10 @@ public class SmartHouseV1Application {
     return new WebMvcConfigurer() {
       @Override
       public void addCorsMappings(CorsRegistry registry) {
-        registry.addMapping("/**")
-                .allowedOrigins("http://localhost:5173")
+        registry.addMapping("/**") // wszystkie endpointy
+                .allowedOrigins("http://localhost:5173") // Twój frontend
                 .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS");
       }
     };
   }
 }
-

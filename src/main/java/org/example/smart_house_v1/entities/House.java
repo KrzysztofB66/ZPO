@@ -5,6 +5,7 @@ import jakarta.persistence.*;
 import lombok.Data;
 
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 @Data
@@ -24,6 +25,10 @@ public class House {
 
   @OneToMany(mappedBy = "house", cascade = CascadeType.ALL, orphanRemoval = true)
   private Set<Room> rooms = new HashSet<>();
+
+  @Enumerated(EnumType.STRING)
+  private HouseMode mode;
+
 
   public void addRoom(Room room) {
     rooms.add(room);
@@ -46,6 +51,18 @@ public class House {
     this.user = user;
   }
 
+  @Override
+  public boolean equals(Object o) {
+    if (this == o) return true;
+    if (!(o instanceof House house)) return false;
+    return id != null && id.equals(house.getId());
+  }
+
+  @Override
+  public int hashCode() {
+    return id != null ? id.hashCode() : 0;
+  }
+
   public User getUser() {
     return user;
   }
@@ -58,5 +75,14 @@ public class House {
     rooms.forEach(Room::turnOffAllDevices);
   }
 
+  public void setMode(HouseMode mode) {
+    this.mode = mode;
+
+    List<Device> allDevices = rooms.stream()
+            .flatMap(room -> room.getDevices().stream())
+            .toList();
+
+    allDevices.forEach(device -> device.applyMode(mode));
+  }
 
 }

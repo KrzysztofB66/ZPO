@@ -2,14 +2,14 @@ import { useEffect, useState } from "react";
 import { api } from "../api";
 import RoomDevices from "./RoomDevices";
 
-export default function HouseRooms({ houseId, refreshKey }) {
+export default function HouseRooms({ houseId, modeTrigger }) {
     const [rooms, setRooms] = useState([]);
     const [name, setName] = useState("");
 
     useEffect(() => {
         api.get(`/houses/${houseId}/rooms`)
             .then(res => setRooms(res.data));
-    }, [houseId]);
+    }, [houseId, modeTrigger]);
 
     const addRoom = () => {
         api.post(`/houses/${houseId}/rooms`, { name })
@@ -42,7 +42,11 @@ export default function HouseRooms({ houseId, refreshKey }) {
                         onChange={e => renameRoom(r.id, e.target.value)}
                     />
                     <button onClick={() => deleteRoom(r.id)}>Usuń</button>
-                    <RoomDevices roomId={r.id} refreshKey={refreshKey} />
+
+                    <RoomDevices
+                        roomId={r.id}
+                        modeTrigger={modeTrigger}
+                    />
                 </div>
             ))}
 
@@ -55,4 +59,3 @@ export default function HouseRooms({ houseId, refreshKey }) {
         </div>
     );
 }
-

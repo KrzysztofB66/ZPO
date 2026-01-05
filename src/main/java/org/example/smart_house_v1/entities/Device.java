@@ -9,7 +9,7 @@ import lombok.NoArgsConstructor;
 @DiscriminatorColumn(name = "device_type")
 @Data
 @NoArgsConstructor
-public abstract class Device {
+public abstract class Device implements ModeAware {
 
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -57,7 +57,13 @@ public abstract class Device {
     turnOff();
   }
 
-
-
   protected abstract void applyCommand(String command);
+
+  @Override
+  public void applyMode(HouseMode mode) {
+    if (mode == HouseMode.AWAY || mode == HouseMode.NIGHT) {
+      turnOff();
+    }
+  }
+
 }

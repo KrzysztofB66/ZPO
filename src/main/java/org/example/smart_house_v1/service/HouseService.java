@@ -59,15 +59,18 @@
       System.out.println("Night mode activated for house " + houseId +
               ". Turned off " + updatedCount + " devices.");
 
-      // Pobierz świeży House z bazy, bez modyfikowania kolekcji
       return houseRepository.findById(houseId)
               .orElseThrow(() -> new RuntimeException("House not found"));
     }
 
+    @Transactional
+    public House setMode(Long houseId, HouseMode mode) {
+      House house = houseRepository.findByIdWithRoomsAndDevices(houseId)
+              .orElseThrow(() -> new RuntimeException("House not found"));
 
-
-
-
+      house.setMode(mode);
+      return house;
+    }
 
   }
 

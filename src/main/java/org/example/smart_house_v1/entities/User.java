@@ -51,4 +51,17 @@ public class User {
   public void nightMode() {
     houses.forEach(House::nightMode);
   }
+
+  @Override
+  public boolean equals(Object o) {
+    if (this == o) return true;
+    if (!(o instanceof User user)) return false;
+    return id != null && id.equals(user.getId());
+  }
+
+  @Override
+  public int hashCode() {
+    return id != null ? id.hashCode() : 0;
+  }
+
 }

@@ -28,6 +28,7 @@ public class Room {
           cascade = CascadeType.ALL,
           orphanRemoval = true
   )
+
   private List<Device> devices = new ArrayList<>();
 
   public void addDevice(Device device) {
@@ -44,5 +45,16 @@ public class Room {
     devices.forEach(d -> d.setDeviceState(DeviceState.OFF));
   }
 
+  @Override
+  public boolean equals(Object o) {
+    if (this == o) return true;
+    if (!(o instanceof Room room)) return false;
+    return id != null && id.equals(room.getId());
+  }
+
+  @Override
+  public int hashCode() {
+    return id != null ? id.hashCode() : 0;
+  }
 
 }

@@ -1,7 +1,7 @@
 import UserHouses from "./components/UserHouses";
 
 function App() {
-    const userId = 1;
+    const userId = 1; // tymczasowo na sztywno
 
     return (
         <div className="App">

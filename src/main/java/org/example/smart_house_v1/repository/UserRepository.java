@@ -9,7 +9,7 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface UserRepository extends JpaRepository<User, Long> {
   Optional<User> findUserByEmail(String email);
-//  void deleteUser(User user);
-//  User updateUser(User user);
-//  List<User> getAllUsers();
+  void deleteUser(User user);
+  User updateUser(User user);
+  List<User> getAllUsers();
 }
