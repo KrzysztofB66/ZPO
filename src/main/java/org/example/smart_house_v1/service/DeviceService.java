@@ -2,6 +2,7 @@ package org.example.smart_house_v1.service;
 
 import jakarta.transaction.Transactional;
 import org.example.smart_house_v1.entities.Device;
+import org.example.smart_house_v1.entities.HouseMode;
 import org.example.smart_house_v1.entities.Room;
 import org.example.smart_house_v1.repository.DeviceRepository;
 import org.example.smart_house_v1.repository.RoomRepository;
@@ -52,5 +53,13 @@ public class DeviceService {
     return deviceRepository.findByRoomId(roomId);
   }
 
+  public void applyMode(Long houseId, HouseMode mode) {
+    List<Device> devices = deviceRepository.findByHouseId(houseId);
+
+    for (Device d : devices) {
+      d.applyMode(mode);
+      deviceRepository.save(d);
+    }
+  }
 
 }

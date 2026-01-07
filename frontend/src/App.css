@@ -1,42 +1,153 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+body {
+  margin: 0;
+  background: #f2f4f8;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+.container {
+  padding: 24px;
+  font-family: Arial, sans-serif;
+  max-width: 1200px;
+  margin: auto;
 }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 20px;
+  justify-items: center;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
+
+h2 {
+  margin-bottom: 16px;
+  color: #333;
+}
+
+h3 {
+  color: #222;
+}
+
+h4 {
+  color: #444;
+}
+
+h5 {
+  color: #555;
 }
 
 .card {
-  padding: 2em;
+  width: 100%;
+  max-width: 420px;
+  border: 1px solid #dcdcdc;
+  border-radius: 8px;
+  padding: 14px;
+  background: #ffffff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
 }
 
-.read-the-docs {
-  color: #888;
+
+.section {
+  margin-top: 12px;
+  margin-left: 20px;
+  padding-left: 12px;
+  border-left: 3px solid #e0e0e0;
 }
+
+input, select {
+  padding: 7px 8px;
+  margin-right: 6px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: #fff;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: #d6cd9f;
+}
+
+button {
+  padding: 6px 12px;
+  border: 1px solid #bbb;
+  background: #f3f3f3;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+button:hover {
+  background: #e6e6e6;
+}
+
+button.primary {
+  background: #1bba2b;
+  color: white;
+  border-color: #1bba2b;
+}
+
+button.primary:hover {
+  background: #38ba45;
+}
+
+button.danger {
+  background: #dc3545;
+  color: white;
+  border-color: #dc3545;
+}
+
+button.danger:hover {
+  background: #c82333;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.row.space {
+  justify-content: space-between;
+}
+
+.device {
+  border: 1px solid #cfd8dc;
+  border-radius: 6px;
+  padding: 10px;
+  margin-bottom: 10px;
+  background: #f9fbfd;
+}
+
+.device .row.space {
+  background: #eef2f7;
+  padding: 6px;
+  border-radius: 4px;
+}
+
+.mode-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.mode-buttons button {
+  min-width: 80px;
+}
+
+.mode-buttons button.primary {
+  box-shadow: 0 0 0 2px rgb(31, 106, 37);
+}
+
+span {
+  color: #333;
+}
+
+.card h3 {
+  text-align: center;
+}
+
+.mode-buttons {
+  justify-content: center;
+}
+

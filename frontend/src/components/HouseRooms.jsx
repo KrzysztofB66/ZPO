@@ -32,16 +32,16 @@ export default function HouseRooms({ houseId, modeTrigger }) {
     };
 
     return (
-        <div style={{ marginLeft: 20 }}>
+        <div className={"section"}>
             <h4>Pokoje</h4>
 
             {rooms.map(r => (
-                <div key={r.id}>
+                <div key={r.id} className={"card"}>
                     <input
                         value={r.name}
                         onChange={e => renameRoom(r.id, e.target.value)}
                     />
-                    <button onClick={() => deleteRoom(r.id)}>Usuń</button>
+                    <button className={"danger"} onClick={() => deleteRoom(r.id)}>Usuń</button>
 
                     <RoomDevices
                         roomId={r.id}
@@ -55,7 +55,7 @@ export default function HouseRooms({ houseId, modeTrigger }) {
                 value={name}
                 onChange={e => setName(e.target.value)}
             />
-            <button onClick={addRoom}>Dodaj pokój</button>
+            <button className={"primary"} onClick={addRoom}>Dodaj pokój</button>
         </div>
     );
 }

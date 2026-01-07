@@ -34,7 +34,6 @@ export default function RoomDevices({ roomId, modeTrigger }) {
             );
     };
 
-    // ----------------- STEROWANIE -----------------
 
     const sendCommand = (deviceId, command) => {
         api.post(`/rooms/${roomId}/devices/${deviceId}/command`, { command })
@@ -46,27 +45,20 @@ export default function RoomDevices({ roomId, modeTrigger }) {
     };
 
     return (
-        <div style={{ marginLeft: 20 }}>
+        <div className={"section"}>
             <h5>Urządzenia</h5>
 
             {devices.map(d => (
                 <div
-                    key={d.id}
-                    style={{
-                        border: "1px solid #ccc",
-                        padding: 8,
-                        marginBottom: 8
-                    }}
-                >
-                    {/* nazwa */}
+                    key={d.id} className={"device"}>
                     <input
                         value={d.name}
                         onChange={e => renameDevice(d.id, e.target.value)}
                     />
                     <b> ({d.type}) </b>
-                    <button onClick={() => deleteDevice(d.id)}>Usuń</button>
+                    <button className={"danger"} onClick={() => deleteDevice(d.id)}>Usuń</button>
 
-                    {/* on/off */}
+
                     <div>
                         <button onClick={() => sendCommand(d.id, "on")}>
                             ON
@@ -79,7 +71,7 @@ export default function RoomDevices({ roomId, modeTrigger }) {
                         </span>
                     </div>
 
-                    {/* LIGHT */}
+
                     {d.type === "Light" && (
                         <div>
                             <div>Jasność: {d.brightness}</div>
@@ -88,7 +80,7 @@ export default function RoomDevices({ roomId, modeTrigger }) {
                         </div>
                     )}
 
-                    {/* THERMOSTAT */}
+
                     {d.type === "Thermostat" && (
                         <div>
                             <div>Temperatura: {d.temperature}°C</div>
@@ -104,7 +96,7 @@ export default function RoomDevices({ roomId, modeTrigger }) {
                         </div>
                     )}
 
-                    {/* TV */}
+
                     {d.type === "TV" && (
                         <div>
                             <div>Głośność: {d.volume}</div>
@@ -115,7 +107,7 @@ export default function RoomDevices({ roomId, modeTrigger }) {
                 </div>
             ))}
 
-            {/* DODAWANIE */}
+
             <input
                 placeholder="Nazwa urządzenia"
                 value={name}
@@ -128,7 +120,7 @@ export default function RoomDevices({ roomId, modeTrigger }) {
                 <option value="THERMOSTAT">Thermostat</option>
             </select>
 
-            <button onClick={addDevice}>Dodaj urządzenie</button>
+            <button className={"primary"} onClick={addDevice}>Dodaj urządzenie</button>
         </div>
     );
 }

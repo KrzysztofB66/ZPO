@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { api } from "../api";
 import HouseRooms from "./HouseRooms";
+import HouseSchedule from "./HouseSchedule";
 
 const MODES = ["HOME", "NIGHT", "AWAY", "MOVIE", "ECO"];
 
@@ -12,6 +13,15 @@ export default function UserHouses({ userId }) {
     useEffect(() => {
         api.get(`/houses/${userId}`)
             .then(res => setHouses(res.data));
+    }, [userId]);
+
+    useEffect(() => {
+        const interval = setInterval(() => {
+            api.get(`/houses/${userId}`)
+                .then(res => setHouses(res.data));
+        }, 10_000);
+
+        return () => clearInterval(interval);
     }, [userId]);
 
     const setMode = (houseId, mode) => {
@@ -26,14 +36,12 @@ export default function UserHouses({ userId }) {
     };
 
     return (
-        <div>
+        <div className="container">
             <h2>Domy</h2>
 
             {houses.map(h => (
                 <div
-                    key={h.id}
-                    style={{ border: "1px solid #ddd", padding: 10, marginBottom: 10 }}
-                >
+                    key={h.id} classname="cards">
                     <h3>
                         {h.name}
                         {h.mode && (
@@ -43,7 +51,7 @@ export default function UserHouses({ userId }) {
                         )}
                     </h3>
 
-                    <div style={{ marginBottom: 10 }}>
+                    <div classname="row">
                         {MODES.map(m => (
                             <button
                                 key={m}
@@ -57,6 +65,11 @@ export default function UserHouses({ userId }) {
                             </button>
                         ))}
                     </div>
+
+                    <HouseSchedule
+                        houseId={h.id}
+                        onScheduleChange={() => setModeTrigger(prev => prev + 1)}
+                    />
 
                     <HouseRooms
                         houseId={h.id}

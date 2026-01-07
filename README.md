@@ -10,9 +10,9 @@ Aplikacja **Smart House** umożliwia zarządzanie inteligentnym domem. Pozwala u
 - Po zalogowaniu użytkownik może definiować budynki oraz pokoje w ich obrębie. Nazwy budynków i pokoi można zmieniać w dowolnym momencie, a także usuwać je w razie potrzeby.  
 - Do pokoi użytkownik może dodawać różne rodzaje urządzeń, nadając im własne nazwy. Urządzenia można również w każdej chwili usuwać lub modyfikować. Każde urządzenie posiada parametry sterujące (np. temperatura w przypadku termostatu), które można zmieniać po włączeniu urządzenia.  
 - Dodatkowo zaimplementowano system trybów domu (HouseMode), który pozwala na sterowanie zachowaniem wszystkich urządzeń w zależności od wybranego trybu (przkładowo NIGHT wyłącza urządzenia). Przykładowy wygląd panelu sterowania został przedstawiony na zdjęciu.
-
+- Aplikacja obsługuje również harmonogram trybów domu, który umożliwia automatyczną zmianę trybu o określonej godzinie. Użytkownik może zdefiniować wiele wpisów harmonogramu dla jednego domu (np. NIGHT o 22:00, HOME o 7:00). Harmonogram działa niezależnie od interfejsu użytkownika i pozwala na automatyczne sterowanie domem.
 <p>
- <img src="images/przykladowy_widok_panelu.png" >
+ <img src="images/przykladowy_widok_panelu_1.png" >
 </p>
 
 ## 3. Wymagania systemowe i sprzętowe
@@ -65,15 +65,15 @@ Aplikacja **Smart House** umożliwia zarządzanie inteligentnym domem. Pozwala u
 
 ## 6. Programowanie obiektowe
 - **Dziedziczenie:** Klasa Device jest bazą dla Light, TV i Thermostat. Dzięki temu wszystkie urządzenia dziedziczą wspólne właściwości i metody. Każde urządzenie może też inaczej reagować na tryby domu (HouseMode) poprzez własną implementację metody applyMode.
-- **Polimorfizm:** Metoda executeCommand zachowuje się inaczej w zależności od typu urządzenia (Light, TV, Thermostat). Podobnie działa metoda applyMode, to samo wywołanie powoduje różne efekty w zależności od typu urządzenia, co pozwala w prosty sposób zmieniać zachowanie całego domu w danym trybie.
+- **Polimorfizm:** Metoda executeCommand zachowuje się inaczej w zależności od typu urządzenia (Light, TV, Thermostat). Podobnie działa metoda applyMode, to samo wywołanie powoduje różne efekty w zależności od typu urządzenia, co pozwala w prosty sposób zmieniać zachowanie całego domu w danym trybie. Harmonogram trybów korzysta z tego mechanizmu, zmieniając tryb domu bez wiedzy o konkretnych urządzeniach.
 - **Hermetyzacja:** Pola są prywatne i dostępne przez gettery i settery. House nie ingeruje w szczegóły działania urządzeń, a logika reagowania na tryby domu jest ukryta wewnątrz poszczególnych klas urządzeń.
-- **Abstrakcja:** Serwis DeviceService i repozytoria ukrywają szczegóły dostępu do danych. Interfejs ModeAware definiuje, że urządzenie reaguje na tryby domu, bez ujawniania, w jaki sposób to robi. House zarządza pokojami i urządzeniami, nie musząc znać dokładnych typów urządzeń.
-- **Agregacja/Kompozycja:** House zawiera Room, a Room zawiera Device. Relacje House -> Room -> Device pokazują kompozycję i kontrolę nad cyklem życia obiektów, np. usunięcie pokoju automatycznie usuwa jego urządzenia.
+- **Abstrakcja:** Serwis DeviceService i repozytoria ukrywają szczegóły dostępu do danych. Interfejs ModeAware definiuje, że urządzenie reaguje na tryby domu, bez ujawniania, w jaki sposób to robi. House zarządza pokojami i urządzeniami, nie musząc znać dokładnych typów urządzeń. Mechanizm harmonogramu operuje na poziomie abstrakcyjnego trybu domu (HouseMode), nie znając implementacji urządzeń.
+- **Agregacja/Kompozycja:** House zawiera Room, a Room zawiera Device. Relacje House -> Room -> Device pokazują kompozycję i kontrolę nad cyklem życia obiektów, np. usunięcie pokoju automatycznie usuwa jego urządzenia. Harmonogram jest przypisany do konkretnego domu (House) i wpływa na wszystkie jego pokoje oraz urządzenia.
 
 
 ## 7. Schemat bazy danych
  <p align="center">
-  <img src="images/schemat_smart_house.png">
+  <img src="images/schemat_smart_house_1.png">
 </p>  
 
 ## 8. Autorzy

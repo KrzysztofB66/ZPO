@@ -1,4 +1,5 @@
 import UserHouses from "./components/UserHouses";
+import "./app.css";
 
 function App() {
     const userId = 1; // tymczasowo na sztywno
