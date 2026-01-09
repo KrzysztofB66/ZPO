@@ -1,10 +1,10 @@
--- USERS
-INSERT INTO app_user (id, email, name, surname) VALUES
-(1, 'test@test.pl', 'Jan', 'Kowalski')
-ON DUPLICATE KEY UPDATE
-email = VALUES(email),
-name = VALUES(name),
-surname = VALUES(surname);
+INSERT INTO app_user (id, email, name, surname, password) VALUES --password test1234
+    (1, 'test@test.pl', 'Jan', 'Kowalski', '$2a$10$w23uT/fz9gpayv79PgvU0uWzQJ3R/LRs5zVydWuBlosxxGYGqVtli')
+    ON DUPLICATE KEY UPDATE
+                         email = VALUES(email),
+                         name = VALUES(name),
+                         surname = VALUES(surname),
+                         password = VALUES(password);
 
 -- HOUSES
 INSERT INTO house (id, name, user_id) VALUES

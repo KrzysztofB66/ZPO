@@ -6,7 +6,7 @@ import org.example.smart_house_v1.service.UserService;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/users")
+@RequestMapping("/api/users")
 @CrossOrigin("http://localhost:5173")
 public class UserController {
 
@@ -19,7 +19,7 @@ public class UserController {
   @GetMapping("/{id}")
   public UserDto getUser(@PathVariable Long id) {
     User u = userService.findById(id);
-    return new UserDto(u.getId(), u.getEmail(), u.getName());
+    return new UserDto(u.getEmail(), u.getName(), u.getPassword());
   }
 }
 
