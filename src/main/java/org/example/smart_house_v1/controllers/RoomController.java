@@ -15,7 +15,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @RestController
-@RequestMapping("/houses/{houseId}/rooms")
+@RequestMapping("api/houses/{houseId}/rooms")
 public class RoomController {
 
     private final RoomService roomService;
