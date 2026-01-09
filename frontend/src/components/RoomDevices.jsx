@@ -8,7 +8,7 @@ export default function RoomDevices({ roomId, modeTrigger }) {
 
     useEffect(() => {
         api.get(`/rooms/${roomId}/devices`)
-            .then(res => setDevices(res.data));
+        .then(res => setDevices(res.data));
     }, [roomId, modeTrigger]);
 
 
@@ -16,97 +16,109 @@ export default function RoomDevices({ roomId, modeTrigger }) {
         if (!name.trim()) return;
 
         api.post(`/rooms/${roomId}/devices`, { name, type })
-            .then(res => setDevices(prev => [...prev, res.data]));
+        .then(res => setDevices(prev => [...prev, res.data]));
         setName("");
     };
 
     const deleteDevice = (id) => {
         api.delete(`/rooms/${roomId}/devices/${id}`)
-            .then(() => setDevices(prev => prev.filter(d => d.id !== id)));
+        .then(() => setDevices(prev => prev.filter(d => d.id !== id)));
     };
 
     const renameDevice = (id, newName) => {
         api.put(`/rooms/${roomId}/devices/${id}`, { name: newName })
-            .then(res =>
-                setDevices(prev =>
-                    prev.map(d => d.id === id ? res.data : d)
-                )
-            );
+        .then(res =>
+            setDevices(prev =>
+                prev.map(d => d.id === id ? res.data : d)
+            )
+        );
     };
 
 
-    const sendCommand = (deviceId, command) => {
-        api.post(`/rooms/${roomId}/devices/${deviceId}/command`, { command })
-            .then(res =>
-                setDevices(prev =>
-                    prev.map(d => d.id === deviceId ? res.data : d)
-                )
-            );
+    const sendCommand = (device, command) => {
+        // jeśli OFF - blokuj komendy regulacji (jasność/głośność/temperatura)
+        const isOn = device.state === "ON";
+        const isRegulation =
+            command === "volume_up" ||
+            command === "volume_down" ||
+            command === "brighten" ||
+            command === "dim" ||
+            command.startsWith("set ");
+
+        if (!isOn && isRegulation) {
+            return; // nic nie rób
+        }
+
+        api.post(`/rooms/${roomId}/devices/${device.id}/command`, { command })
+        .then(res =>
+            setDevices(prev =>
+                prev.map(d => d.id === device.id ? res.data : d)
+            )
+        );
     };
 
     return (
         <div className={"section"}>
             <h5>Urządzenia</h5>
 
-            {devices.map(d => (
-                <div
-                    key={d.id} className={"device"}>
-                    <input
-                        value={d.name}
-                        onChange={e => renameDevice(d.id, e.target.value)}
-                    />
-                    <b> ({d.type}) </b>
-                    <button className={"danger"} onClick={() => deleteDevice(d.id)}>Usuń</button>
+            {devices.map(d => {
+                const isOn = d.state === "ON";
 
+                return (
+                    <div key={d.id} className={"device"}>
+                        <input
+                            value={d.name}
+                            onChange={e => renameDevice(d.id, e.target.value)}
+                        />
+                        <b> ({d.type}) </b>
+                        <button className={"danger"} onClick={() => deleteDevice(d.id)}>Usuń</button>
 
-                    <div>
-                        <button onClick={() => sendCommand(d.id, "on")}>
-                            ON
-                        </button>
-                        <button onClick={() => sendCommand(d.id, "off")}>
-                            OFF
-                        </button>
-                        <span style={{ marginLeft: 8 }}>
-                            Stan: <b>{d.state}</b>
-                        </span>
+                        <div>
+                            <button onClick={() => sendCommand(d, "on")}>
+                                ON
+                            </button>
+                            <button onClick={() => sendCommand(d, "off")}>
+                                OFF
+                            </button>
+                            <span style={{ marginLeft: 8 }}>
+                                Stan: <b>{d.state}</b>
+                            </span>
+                        </div>
+
+                        {d.type === "Light" && (
+                            <div>
+                                <div>Jasność: {d.brightness}</div>
+                                <button disabled={!isOn} onClick={() => sendCommand(d, "brighten")}>+</button>
+                                <button disabled={!isOn} onClick={() => sendCommand(d, "dim")}>-</button>
+                            </div>
+                        )}
+
+                        {d.type === "Thermostat" && (
+                            <div>
+                                <div>Temperatura: {d.temperature}°C</div>
+                                <input
+                                    type="number"
+                                    min={10}
+                                    max={35}
+                                    value={d.temperature}
+                                    disabled={!isOn}
+                                    onChange={e =>
+                                        sendCommand(d, `set ${e.target.value}`)
+                                    }
+                                />
+                            </div>
+                        )}
+
+                        {d.type === "TV" && (
+                            <div>
+                                <div>Głośność: {d.volume}</div>
+                                <button disabled={!isOn} onClick={() => sendCommand(d, "volume_up")}>+</button>
+                                <button disabled={!isOn} onClick={() => sendCommand(d, "volume_down")}>-</button>
+                            </div>
+                        )}
                     </div>
-
-
-                    {d.type === "Light" && (
-                        <div>
-                            <div>Jasność: {d.brightness}</div>
-                            <button onClick={() => sendCommand(d.id, "brighten")}>+</button>
-                            <button onClick={() => sendCommand(d.id, "dim")}>-</button>
-                        </div>
-                    )}
-
-
-                    {d.type === "Thermostat" && (
-                        <div>
-                            <div>Temperatura: {d.temperature}°C</div>
-                            <input
-                                type="number"
-                                min={10}
-                                max={35}
-                                value={d.temperature}
-                                onChange={e =>
-                                    sendCommand(d.id, `set ${e.target.value}`)
-                                }
-                            />
-                        </div>
-                    )}
-
-
-                    {d.type === "TV" && (
-                        <div>
-                            <div>Głośność: {d.volume}</div>
-                            <button onClick={() => sendCommand(d.id, "volume_up")}>+</button>
-                            <button onClick={() => sendCommand(d.id, "volume_down")}>-</button>
-                        </div>
-                    )}
-                </div>
-            ))}
-
+                );
+            })}
 
             <input
                 placeholder="Nazwa urządzenia"
