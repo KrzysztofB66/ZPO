@@ -13,7 +13,10 @@ Aplikacja **Smart House** umożliwia zarządzanie inteligentnym domem. Pozwala u
 - Aplikacja obsługuje również harmonogram trybów domu, który umożliwia automatyczną zmianę trybu o określonej godzinie. Użytkownik może zdefiniować wiele wpisów harmonogramu dla jednego domu (np. NIGHT o 22:00, HOME o 7:00). Harmonogram działa niezależnie od interfejsu użytkownika i pozwala na automatyczne sterowanie domem.
 <p>
  <img src="images/przykladowy_widok_panelu_1.png" >
-</p>
+</p>  
+### Testowe dane logowania
+Email: test@test.pl
+Hasło: test1234  
 
 ## 3. Wymagania systemowe i sprzętowe
 - **System operacyjny:** Windows 10/11, Linux, macOS  
