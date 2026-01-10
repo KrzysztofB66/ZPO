@@ -14,7 +14,7 @@ Aplikacja **Smart House** umożliwia zarządzanie inteligentnym domem. Pozwala u
 <p>
  <img src="images/przykladowy_widok_panelu_1.png" >
 </p>  
-### Testowe dane logowania
+## Testowe dane logowania
 Email: test@test.pl
 Hasło: test1234  
 
